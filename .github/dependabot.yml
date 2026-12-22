@@ -19,6 +19,11 @@ updates:
     groups:
       dev-dependencies:
         dependency-type: development
+    # date-holidays 4 needs Node 26 (it reads the native `Temporal`), the image
+    # ships Node 24: to lift together with the move to the next Node major.
+    ignore:
+      - dependency-name: date-holidays
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /
